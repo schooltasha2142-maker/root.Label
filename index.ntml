@@ -1,0 +1,2660 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="neon_noir">
+  <title>Хакатон: Оживи напис в Tkinter! — Урок №35 (8 клас)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces */
+      --background: #0a0a12;
+      --surface-container-low: #111118;
+      --surface-container: #141422;
+      --surface-container-high: #1e1e30;
+
+      /* Text */
+      --on-surface: #e8e0f0;
+      --on-surface-variant: #a098b0;
+
+      /* Lines */
+      --outline: #5a5068;
+      --outline-variant: #302840;
+
+      /* Neon accents */
+      --primary: #ff2d78;
+      --on-primary: #1a0010;
+      --primary-container: #b3004e;
+      --on-primary-container: #ffe0ec;
+      --secondary: #00ffcc;
+      --tertiary: #ffe04a;
+      --error: #ff4444;
+      --on-error: #1a0000;
+
+      /* Semantic */
+      --positive: #00ffcc;
+      --warning: #ffe04a;
+      --focus: #ff2d78;
+
+      /* Data series */
+      --data-1: #ff2d78;
+      --data-2: #00ffcc;
+      --data-3: #ffe04a;
+      --data-4: #b388ff;
+      --data-context: #6e6680;
+
+      /* Tkinter simulator & reflection tokens */
+      --tk-canvas: #eef1f6;
+      --tk-titlebar: #dce2ec;
+      --tk-border: #8b95a5;
+      --tk-ink: #141824;
+      --tk-muted: #5a6375;
+      --tk-yellow: #ffeb3b;
+      --tk-green: #168039;
+      --tk-red: #d91e2a;
+      --tk-blue: #155eef;
+      --tk-lightblue: #bfe3ff;
+      --tk-lightgreen: #c8f5d2;
+      --tk-white: #ffffff;
+      --tk-black: #111111;
+      --tk-btn-face: #e2e6ee;
+      --lego-green: #22c55e;
+      --lego-green-dark: #15803d;
+      --lego-yellow: #eab308;
+      --lego-yellow-dark: #a16207;
+      --lego-red: #ef4444;
+      --lego-red-dark: #b91c1c;
+
+      /* Fonts */
+      --font-headline: 'Rubik', 'Inter', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Effects */
+      --glow-text: 0 0 8px currentColor;
+      --glow-primary: 0 0 16px color-mix(in srgb, var(--primary) 40%, transparent);
+      --glow-secondary: 0 0 16px color-mix(in srgb, var(--secondary) 35%, transparent);
+      --glow-tertiary: 0 0 16px color-mix(in srgb, var(--tertiary) 35%, transparent);
+      --neon-border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+      --neon-border-lit: 1px solid color-mix(in srgb, var(--primary) 55%, transparent);
+      --neon-border-cyan: 1px solid color-mix(in srgb, var(--secondary) 32%, transparent);
+      --neon-inset: inset 0 0 12px color-mix(in srgb, var(--primary) 10%, transparent);
+      --neon-inset-cyan: inset 0 0 12px color-mix(in srgb, var(--secondary) 10%, transparent);
+      --scanlines: repeating-linear-gradient(to bottom, transparent 0 3px, color-mix(in srgb, var(--on-surface) 3%, transparent) 3px 4px);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.15rem, 1.4rem + 2.8vw, 3.6rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.15rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.1rem);
+      --label-size: 0.78rem;
+
+      /* Spacing */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: var(--background);
+      background-image: var(--scanlines);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      text-shadow: var(--glow-text);
+      margin-bottom: var(--space-sm);
+    }
+
+    .hero-title {
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-bottom: var(--space-md);
+    }
+    .hero-title .accent-word {
+      color: var(--primary);
+      text-shadow: var(--glow-text);
+    }
+
+    .hero-lede {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      line-height: 1.5;
+    }
+
+    .section-heading {
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: var(--space-sm);
+    }
+
+    .sub-heading {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: var(--space-sm);
+    }
+
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    code.inline-code {
+      font-family: var(--font-label);
+      font-size: 0.9em;
+      background: var(--surface-container-high);
+      color: var(--secondary);
+      padding: 0.1em 0.4em;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+    }
+
+    /* Neon Panels */
+    .neon-panel {
+      background: var(--surface-container);
+      border: var(--neon-border);
+      box-shadow: var(--neon-inset);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .neon-panel.is-cyan {
+      border: var(--neon-border-cyan);
+      box-shadow: var(--neon-inset-cyan);
+    }
+    .neon-panel.is-neutral {
+      border: 1px solid var(--outline-variant);
+      box-shadow: none;
+    }
+
+    /* Header & HUD */
+    .hero-header {
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .hud-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .hud-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .stat-tile {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .stat-value {
+      font-family: var(--font-label);
+      font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.85rem);
+      font-weight: 700;
+      color: var(--primary);
+      text-shadow: var(--glow-text);
+      line-height: 1.15;
+    }
+    .stat-value.is-cyan {
+      color: var(--secondary);
+    }
+    .stat-value.is-yellow {
+      color: var(--tertiary);
+    }
+    .stat-caption {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Progress bar */
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin-top: var(--space-sm);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      box-shadow: var(--glow-secondary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Level Navigation Bar */
+    .level-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+    }
+    .level-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .nav-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      transition: border-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .nav-chip:hover {
+      border-color: var(--secondary);
+      color: var(--secondary);
+      box-shadow: var(--glow-secondary);
+    }
+    .nav-chip.is-done {
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+
+    /* Buttons */
+    .btn-neon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      background: var(--surface-container);
+      color: var(--primary);
+      border: var(--neon-border-lit);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: box-shadow var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-neon:hover:not(:disabled) {
+      border-color: var(--primary);
+      box-shadow: var(--glow-primary);
+      background: var(--surface-container-high);
+    }
+    .btn-neon:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn-neon:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-neon.is-cyan {
+      color: var(--secondary);
+      border-color: color-mix(in srgb, var(--secondary) 55%, transparent);
+    }
+    .btn-neon.is-cyan:hover:not(:disabled) {
+      border-color: var(--secondary);
+      box-shadow: var(--glow-secondary);
+    }
+
+    .btn-neon.is-yellow {
+      color: var(--tertiary);
+      border-color: color-mix(in srgb, var(--tertiary) 55%, transparent);
+    }
+    .btn-neon.is-yellow:hover:not(:disabled) {
+      border-color: var(--tertiary);
+      box-shadow: var(--glow-tertiary);
+    }
+
+    .btn-neon.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+      box-shadow: var(--glow-primary);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+    }
+
+    /* Sections */
+    .level-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: 1px solid var(--outline-variant);
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    .level-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+
+    .badge-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .badge-tag.is-complete {
+      border-color: var(--secondary);
+      color: var(--secondary);
+      box-shadow: var(--glow-secondary);
+    }
+
+    /* Theory + Interactive Split */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .theory-list {
+      margin: var(--space-sm) 0 0 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .theory-list li::marker {
+      color: var(--secondary);
+    }
+
+    /* Reference Table */
+    .props-table-wrap {
+      overflow-x: auto;
+      margin-top: var(--space-md);
+    }
+    .props-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    .props-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-align: left;
+      color: var(--secondary);
+      padding: var(--space-sm);
+      border-bottom: 1px solid var(--outline);
+      background: var(--surface-container-low);
+    }
+    .props-table td {
+      padding: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    /* Code Block */
+    .code-box {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .code-kw { color: var(--primary); font-weight: 700; }
+    .code-fn { color: var(--secondary); font-weight: 700; }
+    .code-str { color: var(--tertiary); }
+    .code-cm { color: var(--on-surface-variant); font-style: italic; }
+
+    /* Form Controls */
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+    }
+    .neon-input, .neon-select {
+      min-height: 44px;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-bottom: 2px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.95rem;
+      width: 100%;
+      transition: border-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .neon-select {
+      padding-right: var(--space-xl);
+    }
+    .neon-input:focus, .neon-select:focus {
+      border-color: var(--primary);
+      box-shadow: var(--glow-primary);
+      outline: none;
+    }
+
+    input[type="range"].neon-range {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+
+    /* Tkinter Simulated OS Window */
+    .tk-window {
+      background: var(--tk-canvas);
+      border: 2px solid var(--tk-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      color: var(--tk-ink);
+    }
+    .tk-titlebar {
+      background: var(--tk-titlebar);
+      border-bottom: 1px solid var(--tk-border);
+      padding: var(--space-xs) var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tk-ink);
+      font-weight: 700;
+    }
+    .tk-dots {
+      display: flex;
+      gap: var(--space-xs);
+    }
+    .tk-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid var(--tk-border);
+      background: var(--tk-white);
+    }
+    .tk-body {
+      min-height: 170px;
+      padding: var(--space-md);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+    .tk-body.is-place-stage {
+      width: 100%;
+      height: 240px;
+      min-height: 240px;
+      display: block;
+      padding: 0;
+      background-image:
+        linear-gradient(to right, color-mix(in srgb, var(--tk-border) 25%, transparent) 1px, transparent 1px),
+        linear-gradient(to bottom, color-mix(in srgb, var(--tk-border) 25%, transparent) 1px, transparent 1px);
+      background-size: 20px 20px;
+      cursor: crosshair;
+    }
+
+    .tk-label-widget {
+      display: inline-block;
+      padding: 4px 8px;
+      border: 1px dashed var(--tk-border);
+      color: var(--tk-ink);
+      background: transparent;
+      font-family: Arial, sans-serif;
+      font-size: 12pt;
+      line-height: 1.3;
+      text-align: center;
+      white-space: pre-line;
+      overflow: hidden;
+      text-overflow: clip;
+      user-select: none;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .tk-label-widget.is-clickable {
+      cursor: pointer;
+      border: 2px solid var(--tk-blue);
+    }
+    .tk-label-widget.is-clickable:hover {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .tk-empty-hint {
+      color: var(--tk-muted);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: var(--space-md);
+      text-align: center;
+    }
+
+    .tk-ruler-box {
+      position: relative;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .tk-pady-indicator {
+      width: 2px;
+      background: var(--primary);
+      position: relative;
+      transition: height var(--dur-micro) var(--ease-out);
+    }
+    .tk-pady-tag {
+      position: absolute;
+      left: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      background: var(--tk-ink);
+      color: var(--tk-white);
+      padding: 1px 6px;
+      border-radius: var(--rounded);
+      white-space: nowrap;
+    }
+
+    /* Mission feedback banner */
+    .feedback-box {
+      margin-top: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      font-size: 0.94rem;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .feedback-box.is-success {
+      border-color: var(--secondary);
+      color: var(--secondary);
+      background: color-mix(in srgb, var(--secondary) 8%, var(--surface-container-low));
+    }
+    .feedback-box.is-error {
+      border-color: var(--error);
+      color: var(--error);
+      background: color-mix(in srgb, var(--error) 8%, var(--surface-container-low));
+    }
+    .feedback-box.is-info {
+      border-color: var(--tertiary);
+      color: var(--on-surface);
+    }
+
+    /* Quiz Cards */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-card.is-solved {
+      border-color: var(--secondary);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-size: 0.94rem;
+      line-height: 1.4;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      border-color: var(--secondary);
+      background: var(--surface-container-high);
+    }
+    .quiz-opt-btn.is-correct {
+      border-color: var(--secondary);
+      background: color-mix(in srgb, var(--secondary) 14%, var(--surface-container));
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .quiz-opt-btn.is-wrong {
+      border-color: var(--error);
+      background: color-mix(in srgb, var(--error) 14%, var(--surface-container));
+      color: var(--error);
+    }
+    .quiz-opt-key {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: 2px 6px;
+      border: 1px solid currentColor;
+      border-radius: var(--rounded);
+      flex-shrink: 0;
+    }
+
+    /* Level 4 Code Fill Puzzle */
+    .code-puzzle-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      margin-bottom: var(--space-sm);
+    }
+    .puzzle-select {
+      min-height: 38px;
+      background: var(--surface-container-high);
+      color: var(--tertiary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: 4px 28px 4px 8px;
+      font-family: var(--font-label);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    /* Checklist & Reflection */
+    .checklist-grid {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .check-item {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .check-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .check-answer {
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      color: var(--on-surface-variant);
+      font-size: 0.94rem;
+    }
+
+    /* Traffic Light Reflection */
+    .traffic-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .traffic-card {
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      cursor: pointer;
+      text-align: left;
+      color: var(--on-surface);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: border-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .traffic-card:hover {
+      border-color: var(--outline);
+      transform: translateY(-2px);
+    }
+    .traffic-card.is-selected-green {
+      border-color: var(--lego-green);
+      box-shadow: var(--glow-secondary);
+    }
+    .traffic-card.is-selected-yellow {
+      border-color: var(--lego-yellow);
+      box-shadow: var(--glow-tertiary);
+    }
+    .traffic-card.is-selected-red {
+      border-color: var(--lego-red);
+      box-shadow: var(--glow-primary);
+    }
+
+    .lego-brick-svg {
+      width: 68px;
+      height: 44px;
+      display: block;
+    }
+
+    .footer-note {
+      padding: var(--space-lg) 0 var(--space-2xl) 0;
+      border-top: 1px solid var(--outline-variant);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 780px) {
+      .hud-grid,
+      .split-grid,
+      .traffic-grid {
+        grid-template-columns: 1fr;
+      }
+      .hud-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .hud-stats {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO & HACKATHON HUD -->
+    <header class="hero-header">
+      <div class="hud-grid">
+        <div>
+          <div class="kicker">
+            <i data-lucide="terminal" width="15" height="15" aria-hidden="true"></i>
+            <span>УРОК №35 · ІНФОРМАТИКА · 8 КЛАС</span>
+          </div>
+          <h1 class="hero-title">
+            Хакатон: <span class="accent-word">Оживи напис</span> в Tkinter!
+          </h1>
+          <p class="hero-lede">
+            Пройди чотири інженерні рівні, щоб опанувати елемент керування <code class="inline-code">Label</code> у Python: від створення порожнього віджета та тонкого налаштування властивостей до точного позиціонування й обробки подій миші.
+          </p>
+        </div>
+
+        <aside class="neon-panel is-cyan" aria-label="Статистика хакатону">
+          <div class="mono-label">ТЕЛЕМЕТРІЯ УЧАСНИКА</div>
+          <div class="hud-stats">
+            <div class="stat-tile">
+              <div class="stat-value" id="hud-xp">0</div>
+              <div class="stat-caption">XP балів з 150</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-value is-cyan" id="hud-missions">0 / 13</div>
+              <div class="stat-caption">завдань виконано</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-value is-yellow" id="hud-rank">Стажер</div>
+              <div class="stat-caption">поточний ранг</div>
+            </div>
+          </div>
+          <div class="progress-track" aria-label="Загальний прогрес">
+            <div class="progress-fill" id="hud-progress-fill"></div>
+          </div>
+        </aside>
+      </div>
+
+      <nav class="level-nav" aria-label="Навігація рівнями хакатону">
+        <div class="level-links">
+          <a class="nav-chip" id="nav-l1" href="#level-1">01 · Створення Label</a>
+          <a class="nav-chip" id="nav-l2" href="#level-2">02 · Властивості</a>
+          <a class="nav-chip" id="nav-l3" href="#level-3">03 · pack() і place()</a>
+          <a class="nav-chip" id="nav-l4" href="#level-4">04 · Події та bind()</a>
+          <a class="nav-chip" id="nav-reflection" href="#reflection">05 · Рефлексія</a>
+        </div>
+        <button type="button" class="btn-neon btn-sm" id="reset-btn" onclick="handleResetProgress(this)">
+          <i data-lucide="rotate-ccw" width="14" height="14" aria-hidden="true"></i>
+          <span>Скинути прогрес</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- LEVEL 1: CONCEPT & CREATION -->
+    <section class="level-section" id="level-1" aria-labelledby="l1-title">
+      <div class="level-header">
+        <div>
+          <div class="kicker">РІВЕНЬ 01 // ФУНДАМЕНТ GUI</div>
+          <h2 class="section-heading" id="l1-title">Концепція та створення елемента Label</h2>
+        </div>
+        <div class="badge-tag" id="badge-l1">Завдань: 0 / 3</div>
+      </div>
+
+      <div class="split-grid">
+        <article class="neon-panel is-neutral">
+          <h3 class="sub-heading">Що таке напис і як його створити?</h3>
+          <p>
+            <strong>Напис (<code class="inline-code">Label</code>)</strong> — це елемент керування у вікні, який використовується для виведення текстових повідомлень. На відміну від кнопки, його головне завдання — інформувати користувача.
+          </p>
+          <ul class="theory-list">
+            <li>
+              <strong>Без параметрів:</strong> <code class="inline-code">lb = Label()</code> — створює порожній напис без тексту, зі значеннями висоти, ширини та кольору за замовчуванням.
+            </li>
+            <li>
+              <strong>Із набором властивостей:</strong> <code class="inline-code">lb = Label(text='Привіт!')</code> — у дужках через кому вказують пари <code class="inline-code">&lt;властивість&gt; = &lt;значення&gt;</code>.
+            </li>
+            <li>
+              <strong>Навіщо порожній напис?</strong> Його закладають у вікно заздалегідь як «контейнер», щоб вивести в нього результат обчислень або повідомлення пізніше, під час виконання програми.
+            </li>
+          </ul>
+          <div class="feedback-box is-info">
+            <i data-lucide="lightbulb" width="18" height="18" aria-hidden="true"></i>
+            <span>Пригадай з попередньої теми: саме лише створення <code class="inline-code">Label()</code> створює об’єкт у пам’яті, але щоб він з’явився у вікні, потрібен метод розміщення (<code class="inline-code">pack()</code> або <code class="inline-code">place()</code>).</span>
+          </div>
+        </article>
+
+        <div class="neon-panel">
+          <div class="mono-label">МІСІЯ 1.1 // СИМУЛЯТОР СТВОРЕННЯ LABEL (+15 XP)</div>
+          <p>Сконструюй команду створення напису та перевір, як змінюється вікно при створенні порожнього і заповненого <code class="inline-code">Label</code>.</p>
+
+          <div class="controls-grid">
+            <div class="field-group">
+              <label class="field-label" for="l1-var-name">Ім’я змінної напису</label>
+              <select class="neon-select" id="l1-var-name" onchange="updateL1Preview()">
+                <option value="lb">lb</option>
+                <option value="label">label</option>
+                <option value="info_lbl">info_lbl</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="l1-mode">Спосіб створення</label>
+              <select class="neon-select" id="l1-mode" onchange="updateL1Preview()">
+                <option value="empty">Label() — порожній напис</option>
+                <option value="with_text">Label(text='...') — з текстом</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="l1-pack-toggle">Розміщення у вікні</label>
+              <select class="neon-select" id="l1-pack-toggle" onchange="updateL1Preview()">
+                <option value="yes">Викликати .pack()</option>
+                <option value="no">Без .pack() (лише створити)</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="margin-top: var(--space-md);">
+            <span class="mono-label">ЗГЕНЕРОВАНИЙ КОД PYTHON</span>
+            <pre class="code-box" id="l1-code-out"></pre>
+          </div>
+
+          <div style="margin-top: var(--space-md); display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;">
+            <button type="button" class="btn-neon is-cyan" onclick="runL1Mission()">
+              <i data-lucide="play" width="15" height="15" aria-hidden="true"></i>
+              <span>Виконати команду</span>
+            </button>
+            <span class="mono-label" style="margin: 0;">Завдання: створи заповнений напис із текстом та виведи його у вікні!</span>
+          </div>
+
+          <div class="tk-window" style="margin-top: var(--space-md);">
+            <div class="tk-titlebar">
+              <span>tk — Вікно проєкту</span>
+              <div class="tk-dots" aria-hidden="true"><span class="tk-dot"></span><span class="tk-dot"></span><span class="tk-dot"></span></div>
+            </div>
+            <div class="tk-body" id="l1-tk-body">
+              <div class="tk-empty-hint">Натисни «Виконати команду», щоб запустити код</div>
+            </div>
+          </div>
+
+          <div class="feedback-box is-info" id="l1-feedback">
+            <i data-lucide="info" width="18" height="18" aria-hidden="true"></i>
+            <span>Порада: спробуй спочатку запустити без <code class="inline-code">.pack()</code>, а потім — із текстом та <code class="inline-code">.pack()</code>.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Level 1 Quizzes -->
+      <div class="quiz-grid">
+        <div class="quiz-card" id="q-l1-1">
+          <div class="mono-label">ВІКТОРИНА 1.1 (+10 XP)</div>
+          <h3 class="sub-heading">Для чого у Python Tkinter використовують елемент керування Label?</h3>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt-btn" onclick="answerQuiz('l1_1', 0, this)">
+              <span class="quiz-opt-key">A</span><span>Для запуску обчислень при натисканні як головної кнопки</span>
+            </button>
+            <button type="button" class="quiz-opt-btn" onclick="answerQuiz('l1_1', 1, this)">
+              <span class="quiz-opt-key">B</span><span>Для виведення текстових повідомлень у вікні проєкту</span>
+            </button>
+            <button type="button" class="quiz-opt-btn" onclick="answerQuiz('l1_1', 2, this)">
+              <span class="quiz-opt-key">C</span><span>Для створення нового графічного вікна програми</span>
+            </button>
+          </div>
+          <div class="feedback-box is-info" id="fb-l1_1" hidden></div>
+        </div>
+
+        <div class="quiz-card" id="q-l1-2">
+          <div class="mono-label">ВІКТОРИНА 1.2 (+10 XP)</div>
+          <h3 class="sub-heading">Яка головна мета розміщення у вікні порожнього напису <code class="inline-code">lb = Label()</code>?</h3>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt-btn" onclick="answerQuiz('l1_2', 0, this)">
+              <span class="quiz-opt-key">A</span><span>Щоб вивести в нього текст пізніше під час роботи програми</span>
+            </button>
+            <button type="button" class="quiz-opt-btn" onclick="answerQuiz('l1_2', 1, this)">
+              <span class="quiz-opt-key">B</span><span>Тому що Tkinter забороняє задавати текст одразу при створенні</span>
+            </button>
+            <button type="button" class="quiz-opt-btn" onclick="answerQuiz('l1_2', 2, this)">
+              <span class="quiz-opt-key">C</span><span>Щоб автоматично закрити вікно через 5 секунд</span>
+            </button>
+          </div>
+          <div class="feedback-box is-info" id="fb-l1_2" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEVEL 2: PROPERTIES -->
+    <section class="level-section" id="level-2" aria-labelledby="l2-title">
+      <div class="level-header">
+        <div>
+          <div class="kicker">РІВЕНЬ 02 // СТИЛЬ ТА ДИНАМІКА</div>
+          <h2 class="section-heading" id="l2-title">Властивості напису та їх динамічна зміна</h2>
+        </div>
+        <div class="badge-tag" id="badge-l2">Завдань: 0 / 4</div>
+      </div>
+
+      <div class="neon-panel is-neutral">
+        <h3 class="sub-heading">Шпаргалка властивостей з уроку</h3>
+        <div class="props-table-wrap">
+          <table class="props-table">
+            <thead>
+              <tr>
+                <th>Властивість</th>
+                <th>Призначення</th>
+                <th>Приклад значення</th>
+                <th>Особливість</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code class="inline-code">text</code></td>
+                <td>Текстове повідомлення у написі</td>
+                <td><code class="inline-code">'Я навчаюсь \n у 8 класі'</code></td>
+                <td>Символ <code class="inline-code">\n</code> переносить текст на новий рядок</td>
+              </tr>
+              <tr>
+                <td><code class="inline-code">bg</code></td>
+                <td>Колір фону напису</td>
+                <td><code class="inline-code">'yellow'</code></td>
+                <td>За замовчуванням збігається з фоном вікна</td>
+              </tr>
+              <tr>
+                <td><code class="inline-code">fg</code></td>
+                <td>Колір символів тексту</td>
+                <td><code class="inline-code">'green'</code>, <code class="inline-code">'blue'</code></td>
+                <td>Можна змінювати динамічно: <code class="inline-code">label['fg'] = 'blue'</code></td>
+              </tr>
+              <tr>
+                <td><code class="inline-code">font</code></td>
+                <td>Шрифт та розмір символів</td>
+                <td><code class="inline-code">'Arial 14'</code> або <code class="inline-code">('Times New Roman', 10)</code></td>
+                <td>Перше значення — назва шрифту, друге — висота</td>
+              </tr>
+              <tr>
+                <td><code class="inline-code">width</code></td>
+                <td>Ширина напису в символах</td>
+                <td><code class="inline-code">25</code></td>
+                <td>Якщо не задано, визначається довжиною тексту автоматично</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="split-grid">
+        <div class="neon-panel">
+          <div class="mono-label">ЛАБОРАТОРІЯ 2.1 // ІНСПЕКТОР ВЛАСТИВОСТЕЙ (+20 XP)</div>
+          <p>
+            <strong>Місія з підручника:</strong> налаштуй напис <code class="inline-code">lb</code> точно за зразком з презентації: текст <em>«Я навчаюсь у 8 класі»</em>, жовтий фон (<code class="inline-code">yellow</code>), зелені літери (<code class="inline-code">green</code>), шрифт <code class="inline-code">Arial</code> розміром <code class="inline-code">14</code>, ширина автоматична.
+          </p>
+
+          <div class="controls-grid">
+            <div class="field-group" style="grid-column: 1 / -1;">
+              <label class="field-label" for="l2-text">Властивість text (використовуй \n для нового рядка)</label>
+              <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+                <input type="text" class="neon-input" id="l2-text" style="flex: 1 1 240px;" value="Привіт, 8 клас!" oninput="updateL2Inspector()">
+                <button type="button" class="btn-neon btn-sm is-cyan" onclick="insertNewlineL2()">Вставити \n</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="l2-bg">Колір фону (bg)</label>
+              <select class="neon-select" id="l2-bg" onchange="updateL2Inspector()">
+                <option value="default">За замовчуванням</option>
+                <option value="yellow">yellow (жовтий)</option>
+                <option value="lightblue">lightblue (блакитний)</option>
+                <option value="lightgreen">lightgreen (світло-зелений)</option>
+                <option value="white">white (білий)</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="l2-fg">Колір тексту (fg)</label>
+              <select class="neon-select" id="l2-fg" onchange="updateL2Inspector()">
+                <option value="black">black (чорний)</option>
+                <option value="green">green (зелений)</option>
+                <option value="red">red (червоний)</option>
+                <option value="blue">blue (синій)</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="l2-font-family">Шрифт (font)</label>
+              <select class="neon-select" id="l2-font-family" onchange="updateL2Inspector()">
+                <option value="Arial">Arial</option>
+                <option value="Times New Roman">Times New Roman</option>
+                <option value="Courier New">Courier New</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="l2-font-size">Розмір шрифту (pt): <span id="l2-size-val">12</span></label>
+              <input type="range" class="neon-range" id="l2-font-size" min="8" max="22" step="2" value="12" oninput="updateL2Inspector()">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="l2-width-mode">Режим width</label>
+              <select class="neon-select" id="l2-width-mode" onchange="updateL2Inspector()">
+                <option value="auto">Автоматично (не задано)</option>
+                <option value="fixed">Задати width (у символах)</option>
+              </select>
+            </div>
+
+            <div class="field-group" id="l2-width-slider-wrap" hidden>
+              <label class="field-label" for="l2-width-val">Ширина width: <span id="l2-width-readout">15</span> симв.</label>
+              <input type="range" class="neon-range" id="l2-width-val" min="5" max="32" step="1" value="15" oninput="updateL2Inspector()">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="l2-syntax-mode">Синтаксис коду</label>
+              <select class="neon-select" id="l2-syntax-mode" onchange="updateL2Inspector()">
+                <option value="init">При створенні Label(...)</option>
+                <option value="dict">Динамічно lb['...'] = ...</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="margin-top: var(--space-md); display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+            <button type="button" class="btn-neon btn-sm is-yellow" onclick="applyL2PresetMultiline()">Тест \n (два рядки)</button>
+            <button type="button" class="btn-neon btn-sm" onclick="applyL2PresetOverflow()">Тест обрізання (width=8)</button>
+          </div>
+        </div>
+
+        <div class="neon-panel is-cyan">
+          <div class="mono-label">РЕЗУЛЬТАТ У РЕАЛЬНОМУ ЧАСІ</div>
+          <div class="tk-window">
+            <div class="tk-titlebar">
+              <span>tk — Живий перегляд Label</span>
+              <div class="tk-dots" aria-hidden="true"><span class="tk-dot"></span><span class="tk-dot"></span><span class="tk-dot"></span></div>
+            </div>
+            <div class="tk-body" style="justify-content: center;">
+              <div class="tk-label-widget" id="l2-tk-label">Привіт, 8 клас!</div>
+            </div>
+          </div>
+
+          <div style="margin-top: var(--space-md);">
+            <span class="mono-label">АКТУАЛЬНИЙ КОД PYTHON</span>
+            <pre class="code-box" id="l2-code-out"></pre>
+          </div>
+
+          <div class="feedback-box is-info" id="l2-mission-feedback">
+            <i data-lucide="target" width="18" height="18" aria-hidden="true"></i>
+            <span>Мета місії: введи точний текст <code class="inline-code">Я навчаюсь у 8 класі</code>, задай <code class="inline-code">bg='yellow'</code>, <code class="inline-code">fg='green'</code>, <code class="inline-code">font='Arial 14'</code>, <code class="inline-code">width</code> — авто.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Level 2 Quizzes -->
+      <div class="quiz-grid">
+        <div class="quiz-card" id="q-l2-1">
+          <div class="mono-label">ВІКТОРИНА 2.1 (+10 XP)</div>
+          <h3 class="sub-heading">Якою командою можна динамічно змінити колір тексту напису <code class="inline-code">label</code> на синій під час виконання проєкту?</h3>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt-btn" onclick="answerQuiz('l2_1', 0, this)">
+              <span class="quiz-opt-key">A</span><span><code class="inline-code">label['fg'] = 'blue'</code></span>
+            </button>
+            <button type="button" class="quiz-opt-btn" onclick="answerQuiz('l2_1', 1, this)">
+              <span class="quiz-opt-key">B</span><span><code class="inline-code">label.fg('blue')</code></span>
+            </button>
+            <button type="button" class="quiz-opt-btn" onclick="answerQuiz('l2_1', 2, this)">
+              <span class="quiz-opt-key">C</span><span><code class="inline-code">label['bg'] = 'blue'</code></span>
+            </button>
+          </div>
+          <div class="feedback-box is-info" id="fb-l2_1" hidden></div>
+        </div>
+
+        <div class="quiz-card" id="q-l2-2">
+          <div class="mono-label">ВІКТОРИНА 2.2 (+10 XP)</div>
+          <h3 class="sub-heading">Що станеться, якщо довжина тексту в написі більша за задану властивість <code class="inline-code">width</code>?</h3>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt-btn" onclick="answerQuiz('l2_2', 0, this)">
+              <span class="quiz-opt-key">A</span><span>Шрифт автоматично зменшиться до 6 pt</span>
+            </button>
+            <button type="button" class="quiz-opt-btn" onclick="answerQuiz('l2_2', 1, this)">
+              <span class="quiz-opt-key">B</span><span>Кінці тексту не вмістяться і будуть обрізані межами напису</span>
+            </button>
+            <button type="button" class="quiz-opt-btn" onclick="answerQuiz('l2_2', 2, this)">
+              <span class="quiz-opt-key">C</span><span>Програма завершить роботу з помилкою</span>
+            </button>
+          </div>
+          <div class="feedback-box is-info" id="fb-l2_2" hidden></div>
+        </div>
+
+        <div class="quiz-card" id="q-l2-3">
+          <div class="mono-label">ВІКТОРИНА 2.3 (+10 XP)</div>
+          <h3 class="sub-heading">Як у тексті напису задати перенесення на новий рядок?</h3>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt-btn" onclick="answerQuiz('l2_3', 0, this)">
+              <span class="quiz-opt-key">A</span><span>Вставити символи <code class="inline-code">\n</code> у потрібному місці рядка</span>
+            </button>
+            <button type="button" class="quiz-opt-btn" onclick="answerQuiz('l2_3', 1, this)">
+              <span class="quiz-opt-key">B</span><span>Додати властивість <code class="inline-code">nextline = True</code></span>
+            </button>
+            <button type="button" class="quiz-opt-btn" onclick="answerQuiz('l2_3', 2, this)">
+              <span class="quiz-opt-key">C</span><span>Поставити кому між словами</span>
+            </button>
+          </div>
+          <div class="feedback-box is-info" id="fb-l2_3" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEVEL 3: PACK & PLACE -->
+    <section class="level-section" id="level-3" aria-labelledby="l3-title">
+      <div class="level-header">
+        <div>
+          <div class="kicker">РІВЕНЬ 03 // ГЕОМЕТРІЯ ВІКНА</div>
+          <h2 class="section-heading" id="l3-title">Методи розміщення: pack() та place()</h2>
+        </div>
+        <div class="badge-tag" id="badge-l3">Завдань: 0 / 3</div>
+      </div>
+
+      <div class="split-grid">
+        <div class="neon-panel is-neutral">
+          <h3 class="sub-heading">Як розмістити напис у вікні?</h3>
+          <p>
+            Для розміщення напису у вже створеному і відкритому вікні використовують два основні методи:
+          </p>
+          <ul class="theory-list">
+            <li>
+              <strong><code class="inline-code">pack()</code> — потокове розміщення:</strong> вирівнює віджети автоматично по центру або сторонах вікна. Наприклад, <code class="inline-code">label.pack(pady = 20)</code> додає вертикальний відступ 20 пікселів від рядка заголовка вікна.
+            </li>
+            <li>
+              <strong><code class="inline-code">place(x=..., y=...)</code> — координатне розміщення:</strong> дозволяє поставити напис у точну точку вікна, задавши відстань у пікселях від лівого краю (<code class="inline-code">x</code>) та від верхнього краю (<code class="inline-code">y</code>).
+            </li>
+          </ul>
+
+          <div style="margin-top: var(--space-lg); display: grid; gap: var(--space-md);">
+            <div class="field-group">
+              <label class="field-label" for="l3-method">Обери метод розміщення</label>
+              <select class="neon-select" id="l3-method" onchange="switchL3Method()">
+                <option value="pack">pack(pady=...) — автоматичне вирівнювання</option>
+                <option value="place">place(x=..., y=...) — точні координати</option>
+              </select>
+            </div>
+
+            <div id="l3-pack-controls">
+              <div class="field-group">
+                <label class="field-label" for="l3-pady">Відступ зверху pady (px): <span id="l3-pady-readout">20</span></label>
+                <input type="range" class="neon-range" id="l3-pady" min="0" max="80" step="5" value="20" oninput="updateL3Preview()">
+              </div>
+            </div>
+
+            <div id="l3-place-controls" hidden>
+              <div class="controls-grid">
+                <div class="field-group">
+                  <label class="field-label" for="l3-x-slider">Координата X (px)</label>
+                  <input type="range" class="neon-range" id="l3-x-slider" min="0" max="240" step="5" value="80" oninput="syncPlaceXFromSlider(this.value)">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="l3-x-num">X точне значення</label>
+                  <input type="number" class="neon-input" id="l3-x-num" min="0" max="240" value="80" oninput="syncPlaceXFromNumber(this.value)">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="l3-y-slider">Координата Y (px)</label>
+                  <input type="range" class="neon-range" id="l3-y-slider" min="0" max="180" step="5" value="60" oninput="syncPlaceYFromSlider(this.value)">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="l3-y-num">Y точне значення</label>
+                  <input type="number" class="neon-input" id="l3-y-num" min="0" max="180" value="60" oninput="syncPlaceYFromNumber(this.value)">
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <span class="mono-label">КОД РОЗМІЩЕННЯ</span>
+              <pre class="code-box" id="l3-code-out"></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="neon-panel is-cyan">
+          <div class="mono-label">МІСІЯ 3.1 // АРХІТЕКТОР ВІКНА (+20 XP)</div>
+          <p>
+            <strong>Завдання:</strong> перейди в режим <code class="inline-code">place()</code> та розмісти напис у цільовій точці <code class="inline-code">x = 140</code>, <code class="inline-code">y = 90</code> (допуск ±10 px). Ти можеш рухати повзунки, вводити числа або просто клікнути всередину вікна!
+          </p>
+
+          <div class="tk-window">
+            <div class="tk-titlebar">
+              <span>tk — Сітка розміщення (крок 20 px)</span>
+              <div class="tk-dots" aria-hidden="true"><span class="tk-dot"></span><span class="tk-dot"></span><span class="tk-dot"></span></div>
+            </div>
+            <div class="tk-body" id="l3-tk-stage" onclick="handleL3StageClick(event)">
+              <div class="tk-ruler-box" id="l3-pack-view">
+                <div class="tk-pady-indicator" id="l3-pady-bar" style="height: 20px;">
+                  <span class="tk-pady-tag" id="l3-pady-tag">pady = 20 px</span>
+                </div>
+                <div class="tk-label-widget" style="background: var(--tk-yellow); color: var(--tk-ink);">Інформатика 8 клас</div>
+              </div>
+
+              <div id="l3-place-view" hidden style="position: relative; width: 100%; height: 100%;">
+                <div id="l3-target-zone" style="position: absolute; left: 130px; top: 80px; width: 120px; height: 42px; border: 2px dashed var(--primary); pointer-events: none; display: flex; align-items: center; justify-content: center;">
+                  <span style="font-family: var(--font-label); font-size: 0.7rem; color: var(--primary); font-weight: 700;">ЦІЛЬ (140, 90)</span>
+                </div>
+                <div class="tk-label-widget" id="l3-placed-label" style="position: absolute; left: 80px; top: 60px; background: var(--tk-lightblue); color: var(--tk-ink); pointer-events: none;">Напис Label</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="feedback-box is-info" id="l3-mission-feedback">
+            <i data-lucide="crosshair" width="18" height="18" aria-hidden="true"></i>
+            <span>Поточний режим: <code class="inline-code">pack(pady=20)</code>. Обери <code class="inline-code">place()</code>, щоб виконати координатну місію!</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Level 3 Quizzes -->
+      <div class="quiz-grid">
+        <div class="quiz-card" id="q-l3-1">
+          <div class="mono-label">ВІКТОРИНА 3.1 (+10 XP)</div>
+          <h3 class="sub-heading">Що зробить команда <code class="inline-code">label.pack(pady = 20)</code>?</h3>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt-btn" onclick="answerQuiz('l3_1', 0, this)">
+              <span class="quiz-opt-key">A</span><span>Розмістить напис із відступом 20 пікселів від рядка заголовка вікна</span>
+            </button>
+            <button type="button" class="quiz-opt-btn" onclick="answerQuiz('l3_1', 1, this)">
+              <span class="quiz-opt-key">B</span><span>Збільшить розмір шрифту тексту до 20 пунктів</span>
+            </button>
+            <button type="button" class="quiz-opt-btn" onclick="answerQuiz('l3_1', 2, this)">
+              <span class="quiz-opt-key">C</span><span>Задасть ширину напису в 20 символів</span>
+            </button>
+          </div>
+          <div class="feedback-box is-info" id="fb-l3_1" hidden></div>
+        </div>
+
+        <div class="quiz-card" id="q-l3-2">
+          <div class="mono-label">ВІКТОРИНА 3.2 (+10 XP)</div>
+          <h3 class="sub-heading">Який метод потрібно використати, щоб точно розмістити напис за координатами <code class="inline-code">x=50, y=100</code>?</h3>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt-btn" onclick="answerQuiz('l3_2', 0, this)">
+              <span class="quiz-opt-key">A</span><span><code class="inline-code">label.bind(x=50, y=100)</code></span>
+            </button>
+            <button type="button" class="quiz-opt-btn" onclick="answerQuiz('l3_2', 1, this)">
+              <span class="quiz-opt-key">B</span><span><code class="inline-code">label.place(x=50, y=100)</code></span>
+            </button>
+            <button type="button" class="quiz-opt-btn" onclick="answerQuiz('l3_2', 2, this)">
+              <span class="quiz-opt-key">C</span><span><code class="inline-code">label.pack(x=50, y=100)</code></span>
+            </button>
+          </div>
+          <div class="feedback-box is-info" id="fb-l3_2" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEVEL 4: EVENTS & BIND -->
+    <section class="level-section" id="level-4" aria-labelledby="l4-title">
+      <div class="level-header">
+        <div>
+          <div class="kicker">РІВЕНЬ 04 // ІНТЕРАКТИВНІСТЬ</div>
+          <h2 class="section-heading" id="l4-title">Події та обробники подій: метод bind() і подія &lt;1&gt;</h2>
+        </div>
+        <div class="badge-tag" id="badge-l4">Завдань: 0 / 3</div>
+      </div>
+
+      <div class="split-grid">
+        <div class="neon-panel is-neutral">
+          <h3 class="sub-heading">Як «оживити» напис?</h3>
+          <p>
+            Хоча написи призначені переважно для виведення текстів, з ними, як і з вікном проєкту чи кнопкою, можна пов’язувати <strong>обробники подій</strong> за допомогою методу <code class="inline-code">bind()</code>:
+          </p>
+          <pre class="code-box"><span class="code-cm"># Загальний шаблон прив'язки події:</span>
+&lt;ім'я напису&gt;.<span class="code-fn">bind</span>(<span class="code-str">'&lt;подія&gt;'</span>, &lt;ім'я процедури&gt;)</pre>
+          <p style="margin-top: var(--space-md);">
+            <strong>Подія <code class="inline-code">'&lt;1&gt;'</code></strong> означає натискання лівої кнопки миші (Click) по напису. Коли користувач клікає на напис, Tkinter автоматично викликає вказану функцію-обробник (наприклад, <code class="inline-code">def click_label(event):</code>).
+          </p>
+
+          <div style="margin-top: var(--space-md); border-top: 1px solid var(--outline-variant); padding-top: var(--space-md);">
+            <div class="mono-label">МІСІЯ 4.1 // ЗБЕРИ ОБРОБНИК ПОДІЇ (+25 XP)</div>
+            <p>
+              Заповни пропуски в коді, щоб після кліку (<code class="inline-code">&lt;1&gt;</code>) на напис <code class="inline-code">label</code> фон став жовтим (<code class="inline-code">'yellow'</code>), літери — червоними (<code class="inline-code">'red'</code>), розмір 14, а текст — <code class="inline-code">'Я навчаюсь у 8 класі'</code>.
+            </p>
+
+            <div class="code-box" style="margin-top: var(--space-sm);">
+              <div class="code-puzzle-line"><span class="code-kw">def</span> <span class="code-fn">on_click</span>(event):</div>
+              <div class="code-puzzle-line" style="padding-left: var(--space-lg);">
+                <span>label['</span>
+                <select class="puzzle-select" id="p4-slot-bg" aria-label="Оберіть властивість для зміни кольору фону">
+                  <option value="">---</option>
+                  <option value="bg">bg</option>
+                  <option value="fg">fg</option>
+                  <option value="width">width</option>
+                </select>
+                <span>'] = 'yellow'</span>
+              </div>
+              <div class="code-puzzle-line" style="padding-left: var(--space-lg);">
+                <span>label['</span>
+                <select class="puzzle-select" id="p4-slot-fg" aria-label="Оберіть властивість для зміни кольору символів">
+                  <option value="">---</option>
+                  <option value="text">text</option>
+                  <option value="fg">fg</option>
+                  <option value="bg">bg</option>
+                </select>
+                <span>'] = 'red'</span>
+              </div>
+              <div class="code-puzzle-line" style="padding-left: var(--space-lg);">
+                <span>label['font'] = ('Arial', 14)</span>
+              </div>
+              <div class="code-puzzle-line" style="padding-left: var(--space-lg);">
+                <span>label['text'] = </span>
+                <select class="puzzle-select" id="p4-slot-text" aria-label="Оберіть текст для виведення">
+                  <option value="">---</option>
+                  <option value="8class">'Я навчаюсь у 8 класі'</option>
+                  <option value="empty">''</option>
+                  <option value="error">'Помилка'</option>
+                </select>
+              </div>
+              <div class="code-puzzle-line" style="margin-top: var(--space-sm);">
+                <span>label.</span>
+                <select class="puzzle-select" id="p4-slot-method" aria-label="Оберіть метод прив'язки події">
+                  <option value="">---</option>
+                  <option value="pack">pack</option>
+                  <option value="bind">bind</option>
+                  <option value="place">place</option>
+                </select>
+                <span>('</span>
+                <select class="puzzle-select" id="p4-slot-event" aria-label="Оберіть подію кліку лівою кнопкою миші">
+                  <option value="">---</option>
+                  <option value="<1>">&lt;1&gt;</option>
+                  <option value="Click">Click</option>
+                  <option value="Enter">Enter</option>
+                </select>
+                <span>', on_click)</span>
+              </div>
+            </div>
+
+            <div style="margin-top: var(--space-md); display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+              <button type="button" class="btn-neon" onclick="verifyL4Puzzle()">
+                <i data-lucide="zap" width="15" height="15" aria-hidden="true"></i>
+                <span>Скомпілювати та перевірити</span>
+              </button>
+              <button type="button" class="btn-neon btn-sm is-cyan" onclick="resetL4WindowState()">
+                <span>Скинути вікно</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="neon-panel is-cyan">
+          <div class="mono-label">ТЕСТОВИЙ СТЕНД ПОДІЇ &lt;1&gt;</div>
+          <p>Після успішної компіляції коду <strong>клікни безпосередньо на напис</strong> у вікні нижче, щоб перевірити обробник події!</p>
+
+          <div class="tk-window">
+            <div class="tk-titlebar">
+              <span>tk — Інтерактивний напис</span>
+              <div class="tk-dots" aria-hidden="true"><span class="tk-dot"></span><span class="tk-dot"></span><span class="tk-dot"></span></div>
+            </div>
+            <div class="tk-body" style="justify-content: center; gap: var(--space-md);">
+              <div class="tk-label-widget is-clickable" id="l4-tk-label" tabindex="0" role="button" onclick="triggerL4LabelClick()" onkeydown="handleL4LabelKey(event)">
+                Напис (клікни по мені)
+              </div>
+              <div class="tk-empty-hint" id="l4-window-hint">Очікує компіляції коду зліва…</div>
+            </div>
+          </div>
+
+          <div style="margin-top: var(--space-md);">
+            <span class="mono-label">ЖУРНАЛ ПОДІЙ PYTHON</span>
+            <pre class="code-box" id="l4-event-log"># Консоль готова до роботи</pre>
+          </div>
+
+          <div class="feedback-box is-info" id="l4-feedback">
+            <i data-lucide="mouse-pointer-click" width="18" height="18" aria-hidden="true"></i>
+            <span>Крок 1: заповни 5 полів у коді та натисни «Скомпілювати та перевірити». Крок 2: натисни на напис у вікні!</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Level 4 Quizzes -->
+      <div class="quiz-grid">
+        <div class="quiz-card" id="q-l4-1">
+          <div class="mono-label">ВІКТОРИНА 4.1 (+10 XP)</div>
+          <h3 class="sub-heading">Який рядок коректно пов’язує подію <code class="inline-code">&lt;1&gt;</code> напису <code class="inline-code">lb</code> із функцією <code class="inline-code">change</code>?</h3>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt-btn" onclick="answerQuiz('l4_1', 0, this)">
+              <span class="quiz-opt-key">A</span><span><code class="inline-code">lb.bind('&lt;1&gt;', change)</code></span>
+            </button>
+            <button type="button" class="quiz-opt-btn" onclick="answerQuiz('l4_1', 1, this)">
+              <span class="quiz-opt-key">B</span><span><code class="inline-code">lb.pack('&lt;1&gt;', change)</code></span>
+            </button>
+            <button type="button" class="quiz-opt-btn" onclick="answerQuiz('l4_1', 2, this)">
+              <span class="quiz-opt-key">C</span><span><code class="inline-code">lb['bind'] = change</code></span>
+            </button>
+          </div>
+          <div class="feedback-box is-info" id="fb-l4_1" hidden></div>
+        </div>
+
+        <div class="quiz-card" id="q-l4-2">
+          <div class="mono-label">ВІКТОРИНА 4.2 (+10 XP)</div>
+          <h3 class="sub-heading">Що означає подія <code class="inline-code">'&lt;1&gt;'</code> у Tkinter?</h3>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt-btn" onclick="answerQuiz('l4_2', 0, this)">
+              <span class="quiz-opt-key">A</span><span>Натискання клавіші «1» на клавіатурі</span>
+            </button>
+            <button type="button" class="quiz-opt-btn" onclick="answerQuiz('l4_2', 1, this)">
+              <span class="quiz-opt-key">B</span><span>Натискання лівої кнопки миші (Click) по елементу</span>
+            </button>
+            <button type="button" class="quiz-opt-btn" onclick="answerQuiz('l4_2', 2, this)">
+              <span class="quiz-opt-key">C</span><span>Перший запуск вікна програми</span>
+            </button>
+          </div>
+          <div class="feedback-box is-info" id="fb-l4_2" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL SUMMARY & REFLECTION -->
+    <section class="level-section" id="reflection" aria-labelledby="ref-title">
+      <div class="level-header">
+        <div>
+          <div class="kicker">ФІНАЛ ХАКАТОНУ // ПІДСУМОК</div>
+          <h2 class="section-heading" id="ref-title">Самоперевірка та рефлексія «Світлофор настрою»</h2>
+        </div>
+        <div class="badge-tag" id="badge-ref">Рефлексія: не обрано</div>
+      </div>
+
+      <div class="split-grid">
+        <div class="neon-panel is-neutral">
+          <h3 class="sub-heading">5 контрольних запитань уроку</h3>
+          <p>Перевір, чи впевнено ти можеш відповісти на кожне питання, перш ніж перейти у фінал:</p>
+          <div class="checklist-grid" id="summary-checklist">
+            <div class="check-item">
+              <div class="check-row">
+                <strong>1. Для чого використовують напис?</strong>
+                <button type="button" class="btn-neon btn-sm is-cyan" onclick="toggleSummaryAnswer(0, this)">Показати відповідь</button>
+              </div>
+              <div class="check-answer" id="sum-ans-0" hidden>Для виведення текстових повідомлень у вікні проєкту.</div>
+            </div>
+            <div class="check-item">
+              <div class="check-row">
+                <strong>2. Як створити напис?</strong>
+                <button type="button" class="btn-neon btn-sm is-cyan" onclick="toggleSummaryAnswer(1, this)">Показати відповідь</button>
+              </div>
+              <div class="check-answer" id="sum-ans-1" hidden>Командою <code class="inline-code">lb = Label()</code> або <code class="inline-code">lb = Label(&lt;властивості&gt;)</code>.</div>
+            </div>
+            <div class="check-item">
+              <div class="check-row">
+                <strong>3. Як можна встановити значення властивостей напису?</strong>
+                <button type="button" class="btn-neon btn-sm is-cyan" onclick="toggleSummaryAnswer(2, this)">Показати відповідь</button>
+              </div>
+              <div class="check-answer" id="sum-ans-2" hidden>Або у дужках при створенні <code class="inline-code">Label(bg='yellow')</code>, або окремою командою <code class="inline-code">label['fg'] = 'blue'</code>.</div>
+            </div>
+            <div class="check-item">
+              <div class="check-row">
+                <strong>4. Які ви знаєте властивості напису?</strong>
+                <button type="button" class="btn-neon btn-sm is-cyan" onclick="toggleSummaryAnswer(3, this)">Показати відповідь</button>
+              </div>
+              <div class="check-answer" id="sum-ans-3" hidden><code class="inline-code">text</code> (текст), <code class="inline-code">bg</code> (фон), <code class="inline-code">fg</code> (колір тексту), <code class="inline-code">font</code> (шрифт і розмір), <code class="inline-code">width</code> (ширина в символах).</div>
+            </div>
+            <div class="check-item">
+              <div class="check-row">
+                <strong>5. Як розмістити напис у вікні?</strong>
+                <button type="button" class="btn-neon btn-sm is-cyan" onclick="toggleSummaryAnswer(4, this)">Показати відповідь</button>
+              </div>
+              <div class="check-answer" id="sum-ans-4" hidden>За допомогою методів <code class="inline-code">pack()</code> (наприклад, <code class="inline-code">label.pack(pady=20)</code>) або <code class="inline-code">place(x=..., y=...)</code>.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="neon-panel">
+          <div class="mono-label">РЕФЛЕКСІЯ «СВІТЛОФОР НАСТРОЮ»</div>
+          <h3 class="sub-heading">Обери свою цеглинку-перепустку LEGO</h3>
+          <p>Як пройшов твій хакатон з теми <code class="inline-code">Label</code> у Tkinter? Натисни на відповідний сигнал світлофора:</p>
+
+          <div class="traffic-grid" style="margin-top: var(--space-md);">
+            <button type="button" class="traffic-card" id="ref-btn-green" onclick="selectReflection('green')">
+              <svg class="lego-brick-svg" viewBox="0 0 80 52" aria-hidden="true">
+                <rect x="12" y="4" width="18" height="8" rx="2" fill="var(--lego-green-dark)"/>
+                <rect x="50" y="4" width="18" height="8" rx="2" fill="var(--lego-green-dark)"/>
+                <rect x="4" y="12" width="72" height="34" rx="4" fill="var(--lego-green)" stroke="var(--lego-green-dark)" stroke-width="2"/>
+              </svg>
+              <strong>Все було просто!</strong>
+              <span class="stat-caption">Упевнено створюю, стилізую та прив’язую події до написів.</span>
+            </button>
+
+            <button type="button" class="traffic-card" id="ref-btn-yellow" onclick="selectReflection('yellow')">
+              <svg class="lego-brick-svg" viewBox="0 0 80 52" aria-hidden="true">
+                <rect x="12" y="4" width="18" height="8" rx="2" fill="var(--lego-yellow-dark)"/>
+                <rect x="50" y="4" width="18" height="8" rx="2" fill="var(--lego-yellow-dark)"/>
+                <rect x="4" y="12" width="72" height="34" rx="4" fill="var(--lego-yellow)" stroke="var(--lego-yellow-dark)" stroke-width="2"/>
+              </svg>
+              <strong>Довелося докласти зусилля</strong>
+              <span class="stat-caption">Основне зрозуміло, але деякі команди варто ще попрактикувати.</span>
+            </button>
+
+            <button type="button" class="traffic-card" id="ref-btn-red" onclick="selectReflection('red')">
+              <svg class="lego-brick-svg" viewBox="0 0 80 52" aria-hidden="true">
+                <rect x="12" y="4" width="18" height="8" rx="2" fill="var(--lego-red-dark)"/>
+                <rect x="50" y="4" width="18" height="8" rx="2" fill="var(--lego-red-dark)"/>
+                <rect x="4" y="12" width="72" height="34" rx="4" fill="var(--lego-red)" stroke="var(--lego-red-dark)" stroke-width="2"/>
+              </svg>
+              <strong>Мені нічого не вдалося!</strong>
+              <span class="stat-caption">Потрібна додаткова допомога з синтаксисом Tkinter.</span>
+            </button>
+          </div>
+
+          <div class="feedback-box is-info" id="reflection-feedback" style="margin-top: var(--space-md);">
+            <i data-lucide="award" width="18" height="18" aria-hidden="true"></i>
+            <span>Обери сигнал світлофора вище, щоб зафіксувати результат уроку та отримати підсумкову рекомендацію.</span>
+          </div>
+
+          <div style="margin-top: var(--space-lg); display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: center; justify-content: space-between; border-top: 1px solid var(--outline-variant); padding-top: var(--space-md);">
+            <div>
+              <div class="mono-label">ДОМАШНЄ ЗАВДАННЯ</div>
+              <span>Опрацювати матеріали у підручнику с. 114–118, виконати завдання 7, с. 118.</span>
+            </div>
+            <button type="button" class="btn-neon is-cyan" onclick="exportHackathonReport()">
+              <i data-lucide="download" width="15" height="15" aria-hidden="true"></i>
+              <span>Зберегти звіт (.txt)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <span>Джерело матеріалів: Презентація до Уроку №35 «Напис: створення, властивості, події, обробники подій» (Інформатика, 8 клас, 28.01.2026).</span>
+      <span>Побудовано для інтерактивної практики Python Tkinter.</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const QUIZ_BANK = {
+      l1_1: {
+        correct: 1,
+        xp: 10,
+        ok: `Точно! Label — це елемент керування для виведення текстових повідомлень у вікні.`,
+        bad: `Не зовсім. Для натискань і запуску дій частіше створюють Button, а Label призначений насамперед для виведення тексту.`
+      },
+      l1_2: {
+        correct: 0,
+        xp: 10,
+        ok: `Правильно! Порожній напис резервує місце у вікні, щоб вивести туди текст пізніше (наприклад, після кліку чи обчислень).`,
+        bad: `Ні, текст можна задавати одразу при створенні. Порожній Label роблять саме для того, щоб заповнити його текстом пізніше під час роботи проєкту.`
+      },
+      l2_1: {
+        correct: 0,
+        xp: 10,
+        ok: `Саме так! Властивість fg (foreground) відповідає за колір символів: label['fg'] = 'blue'.`,
+        bad: `Перевір синтаксис і назву властивості: bg — це фон, а колір символів змінюється через індекс ['fg'].`
+      },
+      l2_2: {
+        correct: 1,
+        xp: 10,
+        ok: `Вірно! Якщо width менша за довжину рядка, текст не вміститься й обріжеться по краях напису.`,
+        bad: `Ні, Tkinter не зменшує шрифт автоматично — текст просто обрізається межами заданої ширини width.`
+      },
+      l2_3: {
+        correct: 0,
+        xp: 10,
+        ok: `Правильно! Спецсимвол \\n переводить наступні слова у написі на новий рядок.`,
+        bad: `Помилка. У Python рядки розбиваються спеціальною послідовністю символів \\n.`
+      },
+      l3_1: {
+        correct: 0,
+        xp: 10,
+        ok: `Чудово! Параметр pady=20 додає 20 пікселів вертикального відступу від верхньої межі (рядка заголовка вікна).`,
+        bad: `Ні, pady означає зовнішній вертикальний відступ (padding Y) у пікселях при пакуванні методом pack().`
+      },
+      l3_2: {
+        correct: 1,
+        xp: 10,
+        ok: `Точно! Метод place(x=50, y=100) задає точні координати у вікні.`,
+        bad: `Неправильно. Для координатного розміщення використовується метод place(), а не pack() чи bind().`
+      },
+      l4_1: {
+        correct: 0,
+        xp: 10,
+        ok: `Бездоганно! Метод bind() приймає назву події в лапках та ім'я функції-обробника без дужок.`,
+        bad: `Згадай шаблон: <ім'я>.bind('<подія>', <ім'я процедури>). Правильний варіант — lb.bind('<1>', change).`
+      },
+      l4_2: {
+        correct: 1,
+        xp: 10,
+        ok: `Так! Подія '<1>' у Tkinter відповідає кліку лівою кнопкою миші (Button-1 / Click).`,
+        bad: `Ні, '<1>' у Tkinter означає першу (ліву) кнопку миші — подію кліку.`
+      }
+    };
+
+    const STATE_DEFAULT = {
+      l1MissionDone: false,
+      l2MissionDone: false,
+      l3MissionDone: false,
+      l4Compiled: false,
+      l4Clicked: false,
+      quizzes: {},
+      reflection: null,
+      l2Config: {
+        text: `Привіт, 8 клас!`,
+        bg: `default`,
+        fg: `black`,
+        fontFamily: `Arial`,
+        fontSize: 12,
+        widthMode: `auto`,
+        widthVal: 15,
+        syntaxMode: `init`
+      },
+      l3Config: {
+        method: `pack`,
+        pady: 20,
+        x: 80,
+        y: 60
+      },
+      l4Slots: {
+        bg: ``,
+        fg: ``,
+        text: ``,
+        method: ``,
+        event: ``
+      }
+    };
+
+    let appState = JSON.parse(JSON.stringify(STATE_DEFAULT));
+
+    function computeProgress() {
+      let xp = 0;
+      let doneCount = 0;
+      const totalMissions = 13;
+
+      if (appState.l1MissionDone) { xp += 15; doneCount += 1; }
+      if (appState.l2MissionDone) { xp += 20; doneCount += 1; }
+      if (appState.l3MissionDone) { xp += 20; doneCount += 1; }
+      if (appState.l4Compiled && appState.l4Clicked) { xp += 25; doneCount += 1; }
+
+      const quizKeys = Object.keys(QUIZ_BANK);
+      for (let i = 0; i < quizKeys.length; i++) {
+        const k = quizKeys[i];
+        if (appState.quizzes[k] && appState.quizzes[k].solved) {
+          xp += QUIZ_BANK[k].xp;
+          doneCount += 1;
+        }
+      }
+
+      if (xp > 150) xp = 150;
+
+      let rank = `Стажер`;
+      if (xp >= 40) rank = `Юніор GUI`;
+      if (xp >= 90) rank = `Розробник`;
+      if (xp >= 135) rank = `Майстер Tk`;
+
+      return { xp, doneCount, totalMissions, rank };
+    }
+
+    function updateHUD() {
+      const stats = computeProgress();
+      const xpEl = document.getElementById(`hud-xp`);
+      const misEl = document.getElementById(`hud-missions`);
+      const rankEl = document.getElementById(`hud-rank`);
+      const barEl = document.getElementById(`hud-progress-fill`);
+
+      if (xpEl) xpEl.textContent = String(stats.xp);
+      if (misEl) misEl.textContent = `${stats.doneCount} / ${stats.totalMissions}`;
+      if (rankEl) rankEl.textContent = stats.rank;
+      if (barEl) barEl.style.width = `${Math.round((stats.doneCount / stats.totalMissions) * 100)}%`;
+
+      // Level badges
+      const l1Done = (appState.l1MissionDone ? 1 : 0) + (isQuizSolved(`l1_1`) ? 1 : 0) + (isQuizSolved(`l1_2`) ? 1 : 0);
+      const l2Done = (appState.l2MissionDone ? 1 : 0) + (isQuizSolved(`l2_1`) ? 1 : 0) + (isQuizSolved(`l2_2`) ? 1 : 0) + (isQuizSolved(`l2_3`) ? 1 : 0);
+      const l3Done = (appState.l3MissionDone ? 1 : 0) + (isQuizSolved(`l3_1`) ? 1 : 0) + (isQuizSolved(`l3_2`) ? 1 : 0);
+      const l4Done = ((appState.l4Compiled && appState.l4Clicked) ? 1 : 0) + (isQuizSolved(`l4_1`) ? 1 : 0) + (isQuizSolved(`l4_2`) ? 1 : 0);
+
+      setBadgeState(`badge-l1`, `nav-l1`, l1Done, 3);
+      setBadgeState(`badge-l2`, `nav-l2`, l2Done, 4);
+      setBadgeState(`badge-l3`, `nav-l3`, l3Done, 3);
+      setBadgeState(`badge-l4`, `nav-l4`, l4Done, 3);
+    }
+
+    function isQuizSolved(key) {
+      return Boolean(appState.quizzes[key] && appState.quizzes[key].solved);
+    }
+
+    function setBadgeState(badgeId, navId, done, total) {
+      const badge = document.getElementById(badgeId);
+      const nav = document.getElementById(navId);
+      if (badge) {
+        badge.textContent = `Завдань: ${done} / ${total}`;
+        badge.classList.toggle(`is-complete`, done === total);
+      }
+      if (nav) {
+        nav.classList.toggle(`is-done`, done === total);
+      }
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Graceful fallback in non-host environments
+        }
+      }
+    }
+
+    // --- LEVEL 1 ---
+    function updateL1Preview() {
+      const varEl = document.getElementById(`l1-var-name`);
+      const modeEl = document.getElementById(`l1-mode`);
+      const packEl = document.getElementById(`l1-pack-toggle`);
+      const codeEl = document.getElementById(`l1-code-out`);
+      if (!varEl || !modeEl || !packEl || !codeEl) return;
+
+      const v = varEl.value;
+      const mode = modeEl.value;
+      const pack = packEl.value;
+
+      let code = `${v} = Label(${mode === `with_text` ? `text='Привіт зі світу Tkinter!'` : ``})`;
+      if (pack === `yes`) {
+        code += `\n${v}.pack(pady=20)`;
+      } else {
+        code += `\n# Увага: метод pack() або place() не викликано!`;
+      }
+      codeEl.textContent = code;
+    }
+
+    function runL1Mission() {
+      updateL1Preview();
+      const modeEl = document.getElementById(`l1-mode`);
+      const packEl = document.getElementById(`l1-pack-toggle`);
+      const bodyEl = document.getElementById(`l1-tk-body`);
+      const fbEl = document.getElementById(`l1-feedback`);
+      if (!modeEl || !packEl || !bodyEl || !fbEl) return;
+
+      const mode = modeEl.value;
+      const pack = packEl.value;
+
+      bodyEl.innerHTML = ``;
+      if (pack === `no`) {
+        const hint = document.createElement(`div`);
+        hint.className = `tk-empty-hint`;
+        hint.textContent = `Вікно порожнє: об'єкт Label створено в пам'яті, але не розміщено методом pack() або place().`;
+        bodyEl.appendChild(hint);
+        fbEl.className = `feedback-box is-info`;
+        fbEl.innerHTML = `<span>Спостереження: без <code class="inline-code">.pack()</code> напис невидимий у вікні! Тепер спробуй режим із текстом і <code class="inline-code">.pack()</code>.</span>`;
+        return;
+      }
+
+      const lbl = document.createElement(`div`);
+      lbl.className = `tk-label-widget`;
+      if (mode === `empty`) {
+        lbl.textContent = ` `;
+        lbl.style.minWidth = `24px`;
+        lbl.style.minHeight = `24px`;
+        bodyEl.appendChild(lbl);
+        const note = document.createElement(`div`);
+        note.className = `tk-empty-hint`;
+        note.textContent = `Порожній напис розміщено у вікні! Він чекає на майбутній текст.`;
+        bodyEl.appendChild(note);
+        fbEl.className = `feedback-box is-info`;
+        fbEl.innerHTML = `<span>Порожній напис успішно розміщено! Щоб виконати місію на +15 XP, обери «Label(text='...') — з текстом» і виклич .pack().</span>`;
+      } else {
+        lbl.textContent = `Привіт зі світу Tkinter!`;
+        bodyEl.appendChild(lbl);
+        if (!appState.l1MissionDone) {
+          appState.l1MissionDone = true;
+          updateHUD();
+          persistState();
+        }
+        fbEl.className = `feedback-box is-success`;
+        fbEl.innerHTML = `<span>Місію 1.1 виконано (+15 XP)! Напис створено з властивістю text і відображено у вікні.</span>`;
+      }
+    }
+
+    // --- LEVEL 2 ---
+    function insertNewlineL2() {
+      const inp = document.getElementById(`l2-text`);
+      if (!inp) return;
+      inp.value = `${inp.value}\\nНовий рядок`;
+      updateL2Inspector();
+    }
+
+    function applyL2PresetMultiline() {
+      const inp = document.getElementById(`l2-text`);
+      const wm = document.getElementById(`l2-width-mode`);
+      if (inp) inp.value = `Я навчаюсь \\n у 8 класі`;
+      if (wm) wm.value = `auto`;
+      updateL2Inspector();
+    }
+
+    function applyL2PresetOverflow() {
+      const inp = document.getElementById(`l2-text`);
+      const wm = document.getElementById(`l2-width-mode`);
+      const wv = document.getElementById(`l2-width-val`);
+      if (inp) inp.value = `Дуже довгий текст напису`;
+      if (wm) wm.value = `fixed`;
+      if (wv) wv.value = `8`;
+      updateL2Inspector();
+    }
+
+    function getBgToken(name) {
+      if (name === `yellow`) return `var(--tk-yellow)`;
+      if (name === `lightblue`) return `var(--tk-lightblue)`;
+      if (name === `lightgreen`) return `var(--tk-lightgreen)`;
+      if (name === `white`) return `var(--tk-white)`;
+      return `transparent`;
+    }
+
+    function getFgToken(name) {
+      if (name === `green`) return `var(--tk-green)`;
+      if (name === `red`) return `var(--tk-red)`;
+      if (name === `blue`) return `var(--tk-blue)`;
+      return `var(--tk-black)`;
+    }
+
+    function updateL2Inspector(skipPersist) {
+      const textEl = document.getElementById(`l2-text`);
+      const bgEl = document.getElementById(`l2-bg`);
+      const fgEl = document.getElementById(`l2-fg`);
+      const ffEl = document.getElementById(`l2-font-family`);
+      const fsEl = document.getElementById(`l2-font-size`);
+      const fsReadout = document.getElementById(`l2-size-val`);
+      const wmEl = document.getElementById(`l2-width-mode`);
+      const wWrap = document.getElementById(`l2-width-slider-wrap`);
+      const wValEl = document.getElementById(`l2-width-val`);
+      const wReadout = document.getElementById(`l2-width-readout`);
+      const synEl = document.getElementById(`l2-syntax-mode`);
+      const tkLabel = document.getElementById(`l2-tk-label`);
+      const codeOut = document.getElementById(`l2-code-out`);
+      const fbEl = document.getElementById(`l2-mission-feedback`);
+
+      if (!textEl || !bgEl || !fgEl || !ffEl || !fsEl || !wmEl || !wValEl || !synEl || !tkLabel || !codeOut) return;
+
+      const rawText = textEl.value;
+      const bg = bgEl.value;
+      const fg = fgEl.value;
+      const ff = ffEl.value;
+      const fs = Number(fsEl.value);
+      const wm = wmEl.value;
+      const wv = Number(wValEl.value);
+      const syn = synEl.value;
+
+      if (fsReadout) fsReadout.textContent = String(fs);
+      if (wReadout) wReadout.textContent = String(wv);
+      if (wWrap) wWrap.hidden = wm !== `fixed`;
+
+      // Render Tkinter Label simulation
+      const renderedText = rawText.split(`\\n`).join(`\n`);
+      tkLabel.textContent = renderedText.length > 0 ? renderedText : ` `;
+      tkLabel.style.backgroundColor = getBgToken(bg);
+      tkLabel.style.color = getFgToken(fg);
+      tkLabel.style.fontFamily = `'${ff}', sans-serif`;
+      tkLabel.style.fontSize = `${fs}pt`;
+
+      if (wm === `fixed`) {
+        tkLabel.style.width = `${wv}ch`;
+        tkLabel.style.whiteSpace = `pre`;
+      } else {
+        tkLabel.style.width = `auto`;
+        tkLabel.style.whiteSpace = `pre-line`;
+      }
+
+      // Generate Python code
+      const safePyText = rawText.replace(/'/g, `\\'`);
+      if (syn === `init`) {
+        const args = [`text='${safePyText}'`];
+        if (bg !== `default`) args.push(`bg='${bg}'`);
+        if (fg !== `black`) args.push(`fg='${fg}'`);
+        args.push(`font='${ff} ${fs}'`);
+        if (wm === `fixed`) args.push(`width=${wv}`);
+        codeOut.textContent = `lb = Label(${args.join(`, `)})\nlb.pack(pady=20)`;
+      } else {
+        const lines = [
+          `lb = Label()`,
+          `lb['text'] = '${safePyText}'`
+        ];
+        if (bg !== `default`) lines.push(`lb['bg'] = '${bg}'`);
+        lines.push(`lb['fg'] = '${fg}'`);
+        lines.push(`lb['font'] = ('${ff}', ${fs})`);
+        if (wm === `fixed`) lines.push(`lb['width'] = ${wv}`);
+        lines.push(`lb.pack(pady=20)`);
+        codeOut.textContent = lines.join(`\n`);
+      }
+
+      appState.l2Config = {
+        text: rawText,
+        bg,
+        fg,
+        fontFamily: ff,
+        fontSize: fs,
+        widthMode: wm,
+        widthVal: wv,
+        syntaxMode: syn
+      };
+
+      const normalizedText = rawText.trim();
+      const targetOk =
+        normalizedText === `Я навчаюсь у 8 класі` &&
+        bg === `yellow` &&
+        fg === `green` &&
+        ff === `Arial` &&
+        fs === 14 &&
+        wm === `auto`;
+
+      if (targetOk) {
+        if (!appState.l2MissionDone) {
+          appState.l2MissionDone = true;
+          updateHUD();
+        }
+        if (fbEl) {
+          fbEl.className = `feedback-box is-success`;
+          fbEl.innerHTML = `<span>Місію 2.1 виконано (+20 XP)! Ти точно відтворив приклад напису з презентації уроку.</span>`;
+        }
+      } else if (fbEl && appState.l2MissionDone) {
+        fbEl.className = `feedback-box is-success`;
+        fbEl.innerHTML = `<span>Місію 2.1 вже зараховано (+20 XP). Можеш продовжувати експерименти!</span>`;
+      }
+
+      if (!skipPersist) persistState();
+    }
+
+    // --- LEVEL 3 ---
+    function switchL3Method() {
+      const mEl = document.getElementById(`l3-method`);
+      if (!mEl) return;
+      appState.l3Config.method = mEl.value;
+      updateL3Preview();
+      persistState();
+    }
+
+    function syncPlaceXFromSlider(val) {
+      const numEl = document.getElementById(`l3-x-num`);
+      const v = clampNum(Number(val), 0, 240);
+      if (numEl) numEl.value = String(v);
+      appState.l3Config.x = v;
+      updateL3Preview();
+      persistState();
+    }
+
+    function syncPlaceXFromNumber(val) {
+      const sliderEl = document.getElementById(`l3-x-slider`);
+      const v = clampNum(Number(val), 0, 240);
+      if (sliderEl) sliderEl.value = String(v);
+      appState.l3Config.x = v;
+      updateL3Preview();
+      persistState();
+    }
+
+    function syncPlaceYFromSlider(val) {
+      const numEl = document.getElementById(`l3-y-num`);
+      const v = clampNum(Number(val), 0, 180);
+      if (numEl) numEl.value = String(v);
+      appState.l3Config.y = v;
+      updateL3Preview();
+      persistState();
+    }
+
+    function syncPlaceYFromNumber(val) {
+      const sliderEl = document.getElementById(`l3-y-slider`);
+      const v = clampNum(Number(val), 0, 180);
+      if (sliderEl) sliderEl.value = String(v);
+      appState.l3Config.y = v;
+      updateL3Preview();
+      persistState();
+    }
+
+    function clampNum(n, min, max) {
+      if (Number.isNaN(n)) return min;
+      return Math.max(min, Math.min(max, n));
+    }
+
+    function handleL3StageClick(event) {
+      if (appState.l3Config.method !== `place`) return;
+      const stage = document.getElementById(`l3-tk-stage`);
+      if (!stage) return;
+      const rect = stage.getBoundingClientRect();
+      const x = clampNum(Math.round(event.clientX - rect.left - 45), 0, 240);
+      const y = clampNum(Math.round(event.clientY - rect.top - 15), 0, 180);
+      const xs = document.getElementById(`l3-x-slider`);
+      const xn = document.getElementById(`l3-x-num`);
+      const ys = document.getElementById(`l3-y-slider`);
+      const yn = document.getElementById(`l3-y-num`);
+      if (xs) xs.value = String(x);
+      if (xn) xn.value = String(x);
+      if (ys) ys.value = String(y);
+      if (yn) yn.value = String(y);
+      appState.l3Config.x = x;
+      appState.l3Config.y = y;
+      updateL3Preview();
+      persistState();
+    }
+
+    function updateL3Preview(skipPersist) {
+      const mEl = document.getElementById(`l3-method`);
+      const packCtrls = document.getElementById(`l3-pack-controls`);
+      const placeCtrls = document.getElementById(`l3-place-controls`);
+      const padyEl = document.getElementById(`l3-pady`);
+      const padyReadout = document.getElementById(`l3-pady-readout`);
+      const stage = document.getElementById(`l3-tk-stage`);
+      const packView = document.getElementById(`l3-pack-view`);
+      const placeView = document.getElementById(`l3-place-view`);
+      const padyBar = document.getElementById(`l3-pady-bar`);
+      const padyTag = document.getElementById(`l3-pady-tag`);
+      const placedLbl = document.getElementById(`l3-placed-label`);
+      const codeOut = document.getElementById(`l3-code-out`);
+      const fbEl = document.getElementById(`l3-mission-feedback`);
+
+      if (!mEl || !packCtrls || !placeCtrls || !padyEl || !stage || !packView || !placeView || !codeOut) return;
+
+      const method = mEl.value;
+      const pady = Number(padyEl.value);
+      appState.l3Config.method = method;
+      appState.l3Config.pady = pady;
+
+      if (padyReadout) padyReadout.textContent = String(pady);
+
+      if (method === `pack`) {
+        packCtrls.hidden = false;
+        placeCtrls.hidden = true;
+        packView.hidden = false;
+        placeView.hidden = true;
+        stage.classList.remove(`is-place-stage`);
+        if (padyBar) padyBar.style.height = `${pady}px`;
+        if (padyTag) padyTag.textContent = `pady = ${pady} px`;
+        codeOut.textContent = `label = Label(text='Інформатика 8 клас', bg='yellow')\nlabel.pack(pady=${pady})`;
+
+        if (fbEl && !appState.l3MissionDone) {
+          fbEl.className = `feedback-box is-info`;
+          fbEl.innerHTML = `<span>Поточний режим: <code class="inline-code">pack(pady=${pady})</code>. Обери <code class="inline-code">place()</code>, щоб виконати координатну місію!</span>`;
+        }
+      } else {
+        packCtrls.hidden = true;
+        placeCtrls.hidden = false;
+        packView.hidden = true;
+        placeView.hidden = false;
+        stage.classList.add(`is-place-stage`);
+
+        const x = appState.l3Config.x;
+        const y = appState.l3Config.y;
+        if (placedLbl) {
+          placedLbl.style.left = `${x}px`;
+          placedLbl.style.top = `${y}px`;
+        }
+        codeOut.textContent = `label = Label(text='Напис Label', bg='lightblue')\nlabel.place(x=${x}, y=${y})`;
+
+        const hitTarget = Math.abs(x - 140) <= 10 && Math.abs(y - 90) <= 10;
+        if (hitTarget) {
+          if (!appState.l3MissionDone) {
+            appState.l3MissionDone = true;
+            updateHUD();
+            persistState();
+          }
+          if (fbEl) {
+            fbEl.className = `feedback-box is-success`;
+            fbEl.innerHTML = `<span>Точне влучання (+20 XP)! Координата (${x}, ${y}) потрапила в цільову зону (140, 90).</span>`;
+          }
+        } else if (fbEl) {
+          if (appState.l3MissionDone) {
+            fbEl.className = `feedback-box is-success`;
+            fbEl.innerHTML = `<span>Місію 3.1 вже виконано (+20 XP). Зараз: x=${x}, y=${y}.</span>`;
+          } else {
+            fbEl.className = `feedback-box is-info`;
+            fbEl.innerHTML = `<span>Поточні координати: x=${x}, y=${y}. Наблизься до цілі (140, 90) в межах ±10 px!</span>`;
+          }
+        }
+      }
+      if (!skipPersist) persistState();
+    }
+
+    // --- LEVEL 4 ---
+    function verifyL4Puzzle() {
+      const sBg = document.getElementById(`p4-slot-bg`);
+      const sFg = document.getElementById(`p4-slot-fg`);
+      const sText = document.getElementById(`p4-slot-text`);
+      const sMethod = document.getElementById(`p4-slot-method`);
+      const sEvent = document.getElementById(`p4-slot-event`);
+      const fbEl = document.getElementById(`l4-feedback`);
+      const logEl = document.getElementById(`l4-event-log`);
+      const winHint = document.getElementById(`l4-window-hint`);
+
+      if (!sBg || !sFg || !sText || !sMethod || !sEvent || !fbEl) return;
+
+      appState.l4Slots = {
+        bg: sBg.value,
+        fg: sFg.value,
+        text: sText.value,
+        method: sMethod.value,
+        event: sEvent.value
+      };
+
+      const errors = [];
+      if (sBg.value !== `bg`) errors.push(`фон змінюється через 'bg'`);
+      if (sFg.value !== `fg`) errors.push(`колір літер змінюється через 'fg'`);
+      if (sText.value !== `8class`) errors.push(`текст має бути 'Я навчаюсь у 8 класі'`);
+      if (sMethod.value !== `bind`) errors.push(`для подій використовується метод bind()`);
+      if (sEvent.value !== `<1>`) errors.push(`клік лівою кнопкою миші — подія '<1>'`);
+
+      if (errors.length > 0) {
+        appState.l4Compiled = false;
+        fbEl.className = `feedback-box is-error`;
+        fbEl.innerHTML = `<span>Є неточності у коді: ${errors.join(`; `)}. Виправ і спробуй ще раз!</span>`;
+        if (logEl) logEl.textContent = `# Помилка перевірки синтаксису або логіки обробника`;
+        persistState();
+        return;
+      }
+
+      appState.l4Compiled = true;
+      resetL4WindowState(true);
+      fbEl.className = `feedback-box is-info`;
+      fbEl.innerHTML = `<span>Код скомпільовано правильно! Тепер натисни лівою кнопкою миші прямо по напису у тестовому вікні праворуч.</span>`;
+      if (logEl) logEl.textContent = `>>> Програму запущено. Очікування події '<1>' на елементі label...`;
+      if (winHint) winHint.textContent = `Клікни на синій блок «Напис (клікни по мені)»!`;
+      persistState();
+    }
+
+    function triggerL4LabelClick() {
+      const lbl = document.getElementById(`l4-tk-label`);
+      const fbEl = document.getElementById(`l4-feedback`);
+      const logEl = document.getElementById(`l4-event-log`);
+      const winHint = document.getElementById(`l4-window-hint`);
+      if (!lbl || !fbEl) return;
+
+      if (!appState.l4Compiled) {
+        fbEl.className = `feedback-box is-error`;
+        fbEl.innerHTML = `<span>Спочатку збери код обробника зліва та натисни «Скомпілювати та перевірити»!</span>`;
+        return;
+      }
+
+      lbl.textContent = `Я навчаюсь у 8 класі`;
+      lbl.style.backgroundColor = `var(--tk-yellow)`;
+      lbl.style.color = `var(--tk-red)`;
+      lbl.style.fontSize = `14pt`;
+      lbl.style.fontFamily = `Arial, sans-serif`;
+
+      if (!appState.l4Clicked) {
+        appState.l4Clicked = true;
+        updateHUD();
+        persistState();
+      }
+
+      if (logEl) {
+        logEl.textContent = `>>> Подія <1> зафіксована!\n>>> Виконано on_click(event):\n    label['bg'] = 'yellow'\n    label['fg'] = 'red'\n    label['font'] = ('Arial', 14)\n    label['text'] = 'Я навчаюсь у 8 класі'`;
+      }
+      if (winHint) {
+        winHint.textContent = `Обробник події <1> успішно спрацював!`;
+      }
+      fbEl.className = `feedback-box is-success`;
+      fbEl.innerHTML = `<span>Місію 4.1 виконано (+25 XP)! Ти оживив напис через bind('&lt;1&gt;', on_click).</span>`;
+    }
+
+    function handleL4LabelKey(event) {
+      if (event.key === `Enter` || event.key === ` `) {
+        event.preventDefault();
+        triggerL4LabelClick();
+      }
+    }
+
+    function resetL4WindowState(keepCompiled) {
+      const lbl = document.getElementById(`l4-tk-label`);
+      const logEl = document.getElementById(`l4-event-log`);
+      const winHint = document.getElementById(`l4-window-hint`);
+      if (lbl) {
+        lbl.textContent = `Напис (клікни по мені)`;
+        lbl.style.backgroundColor = `transparent`;
+        lbl.style.color = `var(--tk-ink)`;
+        lbl.style.fontSize = `12pt`;
+      }
+      if (!keepCompiled && logEl) {
+        logEl.textContent = `# Вікно скинуто до початкового стану`;
+      }
+      if (!keepCompiled && winHint) {
+        winHint.textContent = appState.l4Compiled ? `Натисни на напис, щоб викликати подію <1>!` : `Очікує компіляції коду зліва…`;
+      }
+    }
+
+    // --- QUIZZES ---
+    function answerQuiz(quizKey, selectedIdx, btnEl) {
+      const q = QUIZ_BANK[quizKey];
+      if (!q) return;
+
+      const card = btnEl ? btnEl.closest(`.quiz-card`) : null;
+      const fb = document.getElementById(`fb-${quizKey}`);
+      const isCorrect = selectedIdx === q.correct;
+
+      if (card) {
+        const allBtns = card.querySelectorAll(`.quiz-opt-btn`);
+        for (let i = 0; i < allBtns.length; i++) {
+          allBtns[i].classList.remove(`is-wrong`, `is-correct`);
+        }
+      }
+
+      if (isCorrect) {
+        if (btnEl) btnEl.classList.add(`is-correct`);
+        if (card) card.classList.add(`is-solved`);
+        if (fb) {
+          fb.hidden = false;
+          fb.className = `feedback-box is-success`;
+          fb.textContent = q.ok;
+        }
+        appState.quizzes[quizKey] = { solved: true, lastIdx: selectedIdx };
+        updateHUD();
+        persistState();
+      } else {
+        if (btnEl) btnEl.classList.add(`is-wrong`);
+        if (fb) {
+          fb.hidden = false;
+          fb.className = `feedback-box is-error`;
+          fb.textContent = q.bad;
+        }
+      }
+    }
+
+    // --- CHECKLIST & REFLECTION ---
+    function toggleSummaryAnswer(idx, btnEl) {
+      const ans = document.getElementById(`sum-ans-${idx}`);
+      if (!ans) return;
+      const willShow = ans.hidden;
+      ans.hidden = !willShow;
+      if (btnEl) {
+        btnEl.textContent = willShow ? `Сховати відповідь` : `Показати відповідь`;
+      }
+    }
+
+    function selectReflection(color) {
+      appState.reflection = color;
+      applyReflectionUI(color);
+      persistState();
+    }
+
+    function applyReflectionUI(color) {
+      const g = document.getElementById(`ref-btn-green`);
+      const y = document.getElementById(`ref-btn-yellow`);
+      const r = document.getElementById(`ref-btn-red`);
+      const badge = document.getElementById(`badge-ref`);
+      const fb = document.getElementById(`reflection-feedback`);
+
+      if (g) g.classList.toggle(`is-selected-green`, color === `green`);
+      if (y) y.classList.toggle(`is-selected-yellow`, color === `yellow`);
+      if (r) r.classList.toggle(`is-selected-red`, color === `red`);
+
+      if (!color) {
+        if (badge) {
+          badge.textContent = `Рефлексія: не обрано`;
+          badge.classList.remove(`is-complete`);
+        }
+        return;
+      }
+
+      if (badge) {
+        badge.classList.add(`is-complete`);
+      }
+
+      if (color === `green`) {
+        if (badge) badge.textContent = `Світлофор: Зелений`;
+        if (fb) {
+          fb.className = `feedback-box is-success`;
+          fb.innerHTML = `<span>Чудовий результат! Ти вільно орієнтуєшся у створенні, властивостях, розміщенні та обробці подій Label. Сміливо переходь до творчого завдання 7 на с. 118!</span>`;
+        }
+      } else if (color === `yellow`) {
+        if (badge) badge.textContent = `Світлофор: Жовтий`;
+        if (fb) {
+          fb.className = `feedback-box is-info`;
+          fb.innerHTML = `<span>Ти добре попрацював! Переглянь шпаргалку властивостей на Рівні 2 та приклад із bind('&lt;1&gt;', ...) на Рівні 4 — і закріпи знання вправою з підручника.</span>`;
+        }
+      } else if (color === `red`) {
+        if (badge) badge.textContent = `Світлофор: Червоний`;
+        if (fb) {
+          fb.className = `feedback-box is-error`;
+          fb.innerHTML = `<span>Не хвилюйся — кожен програміст колись починав з першого Label()! Повернися до Рівня 1 і пройди симулятори крок за кроком разом із учителем або підручником (с. 114–118).</span>`;
+        }
+      }
+    }
+
+    function exportHackathonReport() {
+      const stats = computeProgress();
+      const refText = appState.reflection === `green`
+        ? `Зелений — Все було просто!`
+        : appState.reflection === `yellow`
+          ? `Жовтий — Мені довелося докласти зусилля.`
+          : appState.reflection === `red`
+            ? `Червоний — Мені нічого не вдалося!`
+            : `Не обрано`;
+
+      const report = [
+        `ЗВІТ ПРО ПРОХОДЖЕННЯ ХАКАТОНУ: «ОЖИВИ НАПИС В TKINTER!»`,
+        `Урок №35 · Інформатика, 8 клас`,
+        `--------------------------------------------------------`,
+        `Зароблено балів: ${stats.xp} / 150 XP`,
+        `Виконано завдань: ${stats.doneCount} / ${stats.totalMissions}`,
+        `Ранг учасника: ${stats.rank}`,
+        `Рефлексія «Світлофор настрою»: ${refText}`,
+        `--------------------------------------------------------`,
+        `Домашнє завдання: с. 114-118, завдання 7, с. 118.`
+      ].join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: report,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `tkinter-label-hackathon-report.txt`
+        });
+      }
+    }
+
+    // --- RESET WITH TWO-STEP INLINE CONFIRMATION ---
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `Підтвердити скидання?`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            const s = btn.querySelector(`span`);
+            if (s) s.textContent = `Скинути прогрес`;
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      const span = btn.querySelector(`span`);
+      if (span) span.textContent = `Скинути прогрес`;
+
+      appState = JSON.parse(JSON.stringify(STATE_DEFAULT));
+      restoreUIFromState();
+      persistState();
+    }
+
+    function restoreUIFromState() {
+      // Restore L2 inputs
+      const l2 = appState.l2Config || STATE_DEFAULT.l2Config;
+      const t = document.getElementById(`l2-text`);
+      const bg = document.getElementById(`l2-bg`);
+      const fg = document.getElementById(`l2-fg`);
+      const ff = document.getElementById(`l2-font-family`);
+      const fs = document.getElementById(`l2-font-size`);
+      const wm = document.getElementById(`l2-width-mode`);
+      const wv = document.getElementById(`l2-width-val`);
+      const syn = document.getElementById(`l2-syntax-mode`);
+
+      if (t) t.value = l2.text;
+      if (bg) bg.value = l2.bg;
+      if (fg) fg.value = l2.fg;
+      if (ff) ff.value = l2.fontFamily;
+      if (fs) fs.value = String(l2.fontSize);
+      if (wm) wm.value = l2.widthMode;
+      if (wv) wv.value = String(l2.widthVal);
+      if (syn) syn.value = l2.syntaxMode;
+
+      // Restore L3 inputs
+      const l3 = appState.l3Config || STATE_DEFAULT.l3Config;
+      const mEl = document.getElementById(`l3-method`);
+      const padyEl = document.getElementById(`l3-pady`);
+      const xs = document.getElementById(`l3-x-slider`);
+      const xn = document.getElementById(`l3-x-num`);
+      const ys = document.getElementById(`l3-y-slider`);
+      const yn = document.getElementById(`l3-y-num`);
+
+      if (mEl) mEl.value = l3.method;
+      if (padyEl) padyEl.value = String(l3.pady);
+      if (xs) xs.value = String(l3.x);
+      if (xn) xn.value = String(l3.x);
+      if (ys) ys.value = String(l3.y);
+      if (yn) yn.value = String(l3.y);
+
+      // Restore L4 slots
+      const slots = appState.l4Slots || STATE_DEFAULT.l4Slots;
+      const sBg = document.getElementById(`p4-slot-bg`);
+      const sFg = document.getElementById(`p4-slot-fg`);
+      const sText = document.getElementById(`p4-slot-text`);
+      const sMethod = document.getElementById(`p4-slot-method`);
+      const sEvent = document.getElementById(`p4-slot-event`);
+
+      if (sBg) sBg.value = slots.bg || ``;
+      if (sFg) sFg.value = slots.fg || ``;
+      if (sText) sText.value = slots.text || ``;
+      if (sMethod) sMethod.value = slots.method || ``;
+      if (sEvent) sEvent.value = slots.event || ``;
+
+      // Restore Quizzes UI
+      const qKeys = Object.keys(QUIZ_BANK);
+      for (let i = 0; i < qKeys.length; i++) {
+        const k = qKeys[i];
+        const cardId = `q-${k.replace(`_`, `-`)}`;
+        const card = document.getElementById(cardId);
+        const fb = document.getElementById(`fb-${k}`);
+        const saved = appState.quizzes[k];
+        if (card) {
+          const btns = card.querySelectorAll(`.quiz-opt-btn`);
+          for (let b = 0; b < btns.length; b++) {
+            btns[b].classList.remove(`is-correct`, `is-wrong`);
+          }
+          if (saved && saved.solved) {
+            card.classList.add(`is-solved`);
+            if (btns[QUIZ_BANK[k].correct]) btns[QUIZ_BANK[k].correct].classList.add(`is-correct`);
+            if (fb) {
+              fb.hidden = false;
+              fb.className = `feedback-box is-success`;
+              fb.textContent = QUIZ_BANK[k].ok;
+            }
+          } else {
+            card.classList.remove(`is-solved`);
+            if (fb) fb.hidden = true;
+          }
+        }
+      }
+
+      // Restore L1 & L4 banners
+      if (!appState.l1MissionDone) {
+        const fb1 = document.getElementById(`l1-feedback`);
+        if (fb1) {
+          fb1.className = `feedback-box is-info`;
+          fb1.innerHTML = `<span>Порада: спробуй спочатку запустити без <code class="inline-code">.pack()</code>, а потім — із текстом та <code class="inline-code">.pack()</code>.</span>`;
+        }
+      } else {
+        const fb1 = document.getElementById(`l1-feedback`);
+        if (fb1) {
+          fb1.className = `feedback-box is-success`;
+          fb1.innerHTML = `<span>Місію 1.1 виконано (+15 XP)! Напис створено з властивістю text і відображено у вікні.</span>`;
+        }
+      }
+
+      if (appState.l4Compiled && appState.l4Clicked) {
+        triggerL4LabelClick();
+      } else {
+        resetL4WindowState(false);
+        const fb4 = document.getElementById(`l4-feedback`);
+        if (fb4) {
+          fb4.className = `feedback-box is-info`;
+          fb4.innerHTML = `<span>Крок 1: заповни 5 полів у коді та натисни «Скомпілювати та перевірити». Крок 2: натисни на напис у вікні!</span>`;
+        }
+      }
+
+      updateL1Preview();
+      updateL2Inspector(true);
+      updateL3Preview(true);
+      applyReflectionUI(appState.reflection);
+      updateHUD();
+    }
+
+    // --- INIT ---
+    async function initApp() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign(JSON.parse(JSON.stringify(STATE_DEFAULT)), saved);
+          }
+        } catch (err) {
+          // Use default state
+        }
+      }
+
+      restoreUIFromState();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
